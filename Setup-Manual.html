@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Setup Manual - Anika Web App</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e293b;
+            --text-color: #334155;
+            --bg-color: #ffffff;
+            --code-bg: #f1f5f9;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 40px;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            padding: 60px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 8px;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-size: 2.5em;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            margin-top: 40px;
+            font-size: 1.5em;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            font-size: 1.2em;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #0f172a;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #d946ef;
+            font-weight: 500;
+        }
+
+        .note {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.85em;
+            color: #64748b;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        @media print {
+            body { 
+                background: white; 
+                padding: 0;
+            }
+            .container { 
+                box-shadow: none; 
+                max-width: 100%; 
+                padding: 20px 40px;
+            }
+            a { text-decoration: none; color: black; }
+            .code-block { border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Details / Setup Manual</h1>
+        <p>A step-by-step guide to setting up the Anika Web App project in Visual Studio Code.</p>
+    </header>
+
+    <section>
+        <h2><span class="step-badge">1</span>Prerequisites</h2>
+        <p>Before you begin, ensure you have the following software installed on your Windows machine:</p>
+        <ul>
+            <li><strong>Node.js</strong>: Version 18.0.0 or later (Project uses Next.js 16). Download from <a href="https://nodejs.org/">nodejs.org</a>.</li>
+            <li><strong>Visual Studio Code</strong>: The recommended code editor. Download from <a href="https://code.visualstudio.com/">code.visualstudio.com</a>.</li>
+            <li><strong>Git</strong>: Version control system. Download from <a href="https://git-scm.com/">git-scm.com</a>.</li>
+        </ul>
+        <div class="note">
+            <strong>Verification:</strong> Open your terminal (Command Prompt or PowerShell) and run <code>node -v</code> to verify Node.js installation.
+        </div>
+    </section>
+
+    <section>
+        <h2><span class="step-badge">2</span>Project Installation</h2>
+        <h3>Option A: Cloning from Repository</h3>
+        <p>If the project is hosted on GitHub or another git provider:</p>
+        <div class="code-block">
+            git clone &lt;repository-url&gt;<br>
+            cd "Anika' Project"
+        </div>
+
+        <h3>Option B: Using Local Folder</h3>
+        <p>If you already have the project folder on your disk:</p>
+        <ol>
+            <li>Open Visual Studio Code.</li>
+            <li>Go to <strong>File</strong> > <strong>Open Folder...</strong></li>
+            <li>Navigate to and select the <code>d:\Anika' Project</code> directory.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2><span class="step-badge">3</span>Installing Dependencies</h2>
+        <p>Once the project is open in VS Code, you need to install the required software libraries (node_modules).</p>
+        <ol>
+            <li>Open the integrated terminal in VS Code:
+                <ul>
+                    <li>Go to <strong>Terminal</strong> > <strong>New Terminal</strong>.</li>
+                    <li>Or press <code>Ctrl + `</code> (backtick).</li>
+                </ul>
+            </li>
+            <li>Run the install command:</li>
+        </ol>
+        <div class="code-block">
+            npm install
+        </div>
+        <p>Wait for the process to complete. You might see a <code>node_modules</code> folder appear in your file explorer.</p>
+    </section>
+
+    <section>
+        <h2><span class="step-badge">4</span>Running the Development Server</h2>
+        <p>To start the application locally:</p>
+        <div class="code-block">
+            npm run dev
+        </div>
+        <p>After running this command, you should see output similar to:</p>
+        <div class="code-block">
+            > anika-web-app@0.1.0 dev<br>
+            > next dev<br><br>
+            Ready in 1234ms<br>
+            - Local: http://localhost:3000
+        </div>
+        <p>Open your web browser and go to <code>http://localhost:3000</code> to view the site.</p>
+    </section>
+
+    <section>
+        <h2><span class="step-badge">5</span>Project Structure</h2>
+        <p>Here is a quick overview of the key directories:</p>
+        <ul>
+            <li><code>/app</code>: Contains the main application code, pages, and components (Next.js App Router).</li>
+            <li><code>/public</code>: Static assets like images and fonts.</li>
+            <li><code>/node_modules</code>: Installed dependencies (do not edit these files).</li>
+            <li><code>package.json</code>: Configuration file for scripts and dependencies.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Troubleshooting</h2>
+        <h3>"command not found"</h3>
+        <p>If you see this for <code>npm</code> or <code>node</code>, ensure Node.js is installed and added to your system PATH.</p>
+
+        <h3>"EADDRINUSE: address already in use"</h3>
+        <p>This means port 3000 is occupied. You can either close the other process or Next.js will automatically try to use port 3001.</p>
+    </section>
+
+    <footer>
+        Generated for Anika' Project | <script>document.write(new Date().getFullYear())</script>
+    </footer>
+</div>
+
+</body>
+</html>
